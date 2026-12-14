@@ -11,7 +11,7 @@
         </constraint>
 
         <getter property="vatNumber">
-            <constraint name="Prometee\VIESClientBundle\Constraints\VatNumber">
+            <constraint name="FluxSE\SyliusEUVatPlugin\Constraints\VatNumber">
                 <option name="groups">sylius</option>
             </constraint>
         </getter>
