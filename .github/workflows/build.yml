@@ -43,7 +43,8 @@ jobs:
                     -   behat: ^3.17
                     -   symfony: *symfony_8
                         behat: ^4.1
-                        # Sylius 2.3 still has step definitions with surplus captures.
+                        # Check https://github.com/Sylius/Sylius/pull/19418 before removing this patch.
+                        # Remove it once the PR is merged and the tested Sylius 2.3 release includes the fix.
                         patch_sylius_behat: true
 
         steps:
