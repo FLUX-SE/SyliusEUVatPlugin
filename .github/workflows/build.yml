@@ -28,13 +28,13 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                php: &supported_php_versions [8.2, 8.3, 8.4]
-                symfony: [ ^6.4, ^7.4 ]
+                php: &supported_php_versions ['8.2', '8.3', '8.4', '8.5', '8.6']
+                symfony: &supported_symfony_versions ['6.4', '7.4']
                 # Fully supported branches: https://docs.sylius.com/public/open-source/release-cycle
                 sylius: &supported_sylius_versions [~2.2.10, ~2.3.0]
                 exclude: &unsupported_php_sylius_combinations
                     -   sylius: ~2.3.0
-                        php: 8.2
+                        php: '8.2'
 
         steps:
             -
@@ -74,7 +74,7 @@ jobs:
                 run: composer update --with "sylius/sylius:$SYLIUS_VERSION" --no-interaction --no-scripts
                 env:
                     SYLIUS_VERSION: ${{ matrix.sylius }}
-                    SYMFONY_REQUIRE: ${{ matrix.symfony }}
+                    SYMFONY_REQUIRE: "${{ matrix.symfony }}.*"
                 id: end-of-setup
 
             -
@@ -117,7 +117,7 @@ jobs:
             fail-fast: false
             matrix:
                 php: *supported_php_versions
-                symfony: [^7.4]
+                symfony: *supported_symfony_versions
                 sylius: *supported_sylius_versions
                 mysql: ['8.0', '8.4']
                 exclude: *unsupported_php_sylius_combinations
@@ -142,7 +142,7 @@ jobs:
                     build_type: plugin
                     e2e_js: "yes"
                     php_version: "${{ matrix.php }}"
-                    symfony_version: "${{ matrix.symfony }}"
+                    symfony_version: "${{ matrix.symfony }}.*"
                     sylius_version: "${{ matrix.sylius }}"
                     node_version: "22.x"
                     chrome_version: stable
