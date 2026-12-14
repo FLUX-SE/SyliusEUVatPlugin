@@ -1,5 +1,6 @@
 parameters:
   sylius.behat.page.shop.checkout.address.class: Tests\FluxSE\SyliusEUVatPlugin\Behat\Page\Shop\Checkout\AddressPage
+  sylius.behat.page.shop.checkout.select_shipping.class: Tests\FluxSE\SyliusEUVatPlugin\Behat\Page\Shop\Checkout\SelectShippingPage
 
 services:
 
