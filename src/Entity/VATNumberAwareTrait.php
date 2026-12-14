@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace FluxSE\SyliusEUVatPlugin\Entity;
 
+use ApiPlatform\Metadata\ApiProperty;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 use Prometee\VIESClient\Util\VatNumberUtil;
@@ -17,6 +18,7 @@ trait VATNumberAwareTrait
      */
     #[ORM\Column(name: 'vat_number', type: 'string', nullable: true)]
     #[Gedmo\Versioned]
+    #[ApiProperty(writable: true)]
     protected ?string $vatNumber = null;
 
     public function getVatNumber(): ?string
