@@ -23,3 +23,12 @@ services:
     class: Tests\FluxSE\SyliusEUVatPlugin\Behat\Context\Setup\EuropeanChannelAwareContext
     arguments:
       $channelManager: '@sylius.manager.channel'
+
+  flux_se.sylius_eu_vat.behat.context.api.address_api_mapping:
+    public: true
+    class: Tests\FluxSE\SyliusEUVatPlugin\Behat\Context\Api\AddressApiMappingContext
+    arguments:
+      $router: '@router'
+      $apiPrefix: '%sylius.security.api_route%'
+      $metadataFactory: '@api_platform.metadata.resource.metadata_collection_factory'
+      $serializer: '@serializer'

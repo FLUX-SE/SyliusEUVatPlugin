@@ -68,3 +68,8 @@ default:
                 - flux_se.sylius_eu_vat.behat.context.api.shop.checkout.addressing
             filters:
                 tags: "@checkout_with_vat&&@api"
+        api_eu_vat_address_mapping:
+            contexts:
+                - flux_se.sylius_eu_vat.behat.context.api.address_api_mapping
+            filters:
+                tags: "@address_api_mapping&&@api"
