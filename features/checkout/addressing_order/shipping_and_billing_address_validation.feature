@@ -19,8 +19,8 @@ Feature: Order addressing validation with VAT field
     Scenario: Address an order with a country different from the VAT country number
         Given I am at the checkout addressing step
         When I specify the billing address as "Paris", "1 avenue Notre Dame", "75001", "France" for "Dupont Jean"
-        And I specify the billing vat number as "ES01234567891"
         And I specify the shipping address as "Paris", "1 avenue Notre Dame", "75001", "France" for "Dupont Jean"
+        And I specify the billing vat number as "ES01234567891"
         And I specify the shipping vat number as "ES01234567891"
         And I try to complete the addressing step
         Then I should be notified that the VAT number in shipping details is not corresponding with the selected country
@@ -30,8 +30,8 @@ Feature: Order addressing validation with VAT field
     Scenario: Address an order with a country equal to the VAT country number
         Given I am at the checkout addressing step
         When I specify the billing address as "Paris", "1 avenue Notre Dame", "75001", "France" for "Dupont Jean"
-        And I specify the billing vat number as "FR01234567891"
         And I specify the shipping address as "Paris", "1 avenue Notre Dame", "75001", "France" for "Dupont Jean"
+        And I specify the billing vat number as "FR01234567891"
         And I specify the shipping vat number as "FR01234567891"
         And I try to complete the addressing step
         Then I should be notified that the VAT number in shipping details is not valid
