@@ -1,6 +1,3 @@
-imports:
-    - tests/Behat/Resources/suites.yaml
-
 default:
     formatters:
         pretty:
@@ -9,14 +6,14 @@ default:
             snippets: false
 
     extensions:
-        Robertfausk\Behat\PantherExtension: ~
+        Robertfausk\Behat\PantherExtension\ServiceContainer\PantherExtension: ~
 
-        FriendsOfBehat\MinkDebugExtension:
+        FriendsOfBehat\MinkDebugExtension\ServiceContainer\MinkDebugExtension:
             directory: etc/build
             clean_start: true
             screenshot: true
 
-        Behat\MinkExtension:
+        Behat\MinkExtension\ServiceContainer\MinkExtension:
             files_path: "%paths.base%/vendor/sylius/sylius/src/Sylius/Behat/Resources/fixtures/"
             base_url: "http://127.0.0.1:8080/"
             default_session: symfony
@@ -41,15 +38,15 @@ default:
             show_auto: false
             browser_name: 'behat_browser'
 
-        FriendsOfBehat\SymfonyExtension:
+        FriendsOfBehat\SymfonyExtension\ServiceContainer\SymfonyExtension:
             bootstrap: vendor/sylius/test-application/config/bootstrap.php
             kernel:
                 class: Sylius\TestApplication\Kernel
 
-        FriendsOfBehat\VariadicExtension: ~
+        FriendsOfBehat\VariadicExtension\ServiceContainer\VariadicExtension: ~
 
-        FriendsOfBehat\SuiteSettingsExtension:
+        FriendsOfBehat\SuiteSettingsExtension\ServiceContainer\SuiteSettingsExtension:
             paths:
                 - "features"
 
-        SyliusLabs\SuiteTagsExtension: ~
+        SyliusLabs\SuiteTagsExtension\ServiceContainer\SuiteTagsExtension: ~

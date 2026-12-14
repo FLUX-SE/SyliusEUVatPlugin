@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\FluxSE\SyliusEUVatPlugin\Unit\Twig\Component\Checkout\Address;
 
 use FluxSE\SyliusEUVatPlugin\Modifier\VATNumberAddressFormValuesModifier;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ShopBundle\Modifier\DefaultAddressFormValuesModifier;
@@ -47,9 +48,7 @@ final class FormComponentTest extends TestCase
         );
     }
 
-    /**
-     * @dataProvider selectedAddresses
-     */
+    #[DataProvider('selectedAddresses')]
     public function testItHydratesTheSelectedCustomerAddressIncludingItsVatNumber(int|string $addressId, string $field): void
     {
         $customer = new Customer();
@@ -92,9 +91,7 @@ final class FormComponentTest extends TestCase
         yield 'shipping address with an integer ID' => [42, 'shippingAddress'];
     }
 
-    /**
-     * @dataProvider selectedAddresses
-     */
+    #[DataProvider('selectedAddresses')]
     public function testItClearsThePreviousVatNumberWhenSelectingAnAddressWithoutOne(int|string $addressId, string $field): void
     {
         $customer = new Customer();
@@ -112,9 +109,7 @@ final class FormComponentTest extends TestCase
         self::assertNull($addressValues['vatNumber']);
     }
 
-    /**
-     * @dataProvider invalidAddressIds
-     */
+    #[DataProvider('invalidAddressIds')]
     public function testItIgnoresAnUnavailableAddress(mixed $addressId): void
     {
         $customer = new Customer();

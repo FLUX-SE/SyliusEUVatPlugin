@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\FluxSE\SyliusEUVatPlugin\Behat\Context\Setup;
 
 use Behat\Behat\Context\Context;
+use Behat\Step\Given;
 use Doctrine\Persistence\ObjectManager;
 use FluxSE\SyliusEUVatPlugin\Entity\EuropeanChannelAwareInterface;
 use Sylius\Component\Addressing\Model\CountryInterface;
@@ -16,9 +17,7 @@ final class EuropeanChannelAwareContext implements Context
     {
     }
 
-    /**
-     * @Given /^(this channel) is based in the ("[^"]+" country) and allow VAT numbers for the ("[^"]+" zone)$/
-     */
+    #[Given('/^(this channel) is based in the ("[^"]+" country) and allow VAT numbers for the ("[^"]+" zone)$/')]
     public function itsBasedInAndAllowVATNumbersForTheZone(EuropeanChannelAwareInterface $channel, CountryInterface $baseCountry, ZoneInterface $europeanZone): void
     {
         $channel->setBaseCountry($baseCountry);
