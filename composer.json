@@ -15,7 +15,7 @@
     },
     "require-dev": {
         "ext-json": "*",
-        "behat/behat": "^3.7",
+        "behat/behat": "^3.17",
         "dbrekelmans/bdi": "^1.2",
         "friends-of-behat/mink": "^1.9",
         "friends-of-behat/mink-browserkit-driver": "^1.4",
