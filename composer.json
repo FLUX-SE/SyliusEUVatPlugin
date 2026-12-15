@@ -10,7 +10,7 @@
         }
     ],
     "require": {
-        "prometee/vies-client-bundle": "^3.0|^4.0.1",
+        "prometee/vies-client-bundle": "^3.0|^4.1",
         "sylius/core-bundle": "^2.2.10"
     },
     "require-dev": {
