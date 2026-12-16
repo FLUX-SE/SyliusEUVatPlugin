@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace Tests\FluxSE\SyliusEUVatPlugin\Behat\Context\Api\Shop\Checkout;
 
 use Behat\Behat\Context\Context;
+use Behat\Step\Given;
+use Behat\Step\Then;
+use Behat\Step\When;
 use Sylius\Behat\Client\ApiClientInterface;
 use Sylius\Behat\Client\ResponseCheckerInterface;
 use Sylius\Behat\Context\Api\Resources;
@@ -34,9 +37,7 @@ final class CheckoutAddressingContext implements Context
     ) {
     }
 
-    /**
-     * @When I proceed with :shippingMethod shipping method and :paymentMethod payment
-     */
+    #[When('I proceed with :shippingMethod shipping method and :paymentMethod payment')]
     public function iProceedOrderWithShippingMethodAndPayment(
         ShippingMethodInterface $shippingMethod,
         PaymentMethodInterface $paymentMethod,
@@ -44,34 +45,26 @@ final class CheckoutAddressingContext implements Context
         $this->checkoutContext->iProceedOrderWithShippingMethodAndPayment($shippingMethod, $paymentMethod);
     }
 
-    /**
-     * @Then I should be on the checkout summary step
-     */
+    #[Then('I should be on the checkout summary step')]
     public function iShouldBeOnTheCheckoutCompleteStep(): void
     {
         $this->checkoutContext->iShouldBeOnTheCheckoutCompleteStep();
     }
 
-    /**
-     * @Then /^my tax total should be ("[^"]+")$/
-     */
+    #[Then('/^my tax total should be ("[^"]+")$/')]
     public function myTaxTotalShouldBe(int $taxTotal): void
     {
         $this->checkoutContext->myTaxTotalShouldBe($taxTotal);
     }
 
-    /**
-     * @Given I am at the checkout addressing step
-     */
+    #[Given('I am at the checkout addressing step')]
     public function iAmAtTheCheckoutAddressingStep(): void
     {
         $this->checkoutContext->iAmAtTheCheckoutAddressingStep();
     }
 
-    /**
-     * @When I complete the addressing step
-     * @When I try to complete the addressing step
-     */
+    #[When('I complete the addressing step')]
+    #[When('I try to complete the addressing step')]
     public function iCompleteTheAddressingStep(): void
     {
         $this->addressOrder($this->content);
@@ -108,20 +101,16 @@ final class CheckoutAddressingContext implements Context
         return null;
     }
 
-    /**
-     * @When /^I specify the(?:| required) shipping (address as "([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)" for "([^"]+)")$/
-     * @When /^I specify the shipping (address for "([^"]+)" from "([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)")$/
-     */
+    #[When('/^I specify the(?:| required) shipping (address as "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)" for "(?:[^"]+)")$/')]
+    #[When('/^I specify the shipping (address for "(?:[^"]+)" from "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)")$/')]
     public function iSpecifyTheShippingAddressAs(AddressInterface $address): void
     {
         $this->fillAddress('shippingAddress', $address);
     }
 
-    /**
-     * @When /^I specify(?: the| different) billing (address as "([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)" for "([^"]+)")$/
-     * @When /^the (?:customer|visitor) specify the billing (address as "([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)" for "([^"]+)")$/
-     * @When /^I specify the billing (address for "([^"]+)" from "([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)")$/
-     */
+    #[When('/^I specify(?: the| different) billing (address as "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)" for "(?:[^"]+)")$/')]
+    #[When('/^the (?:customer|visitor) specify the billing (address as "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)" for "(?:[^"]+)")$/')]
+    #[When('/^I specify the billing (address for "(?:[^"]+)" from "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)")$/')]
     public function iSpecifyTheBillingAddressAs(AddressInterface $address): void
     {
         $this->fillAddress('billingAddress', $address);
@@ -138,19 +127,15 @@ final class CheckoutAddressingContext implements Context
         $this->content[$addressType]['provinceName'] = $address->getProvinceName();
     }
 
-    /**
-     * @When /^I specify the (shipping|billing) vat number as "([^"]+)"$/
-     * @When /^I try to specify the (shipping|billing) vat number as "([^"]+)"$/
-     * @When /^I do not specify the (shipping|billing) vat number$/
-     */
+    #[When('/^I specify the (shipping|billing) vat number as "([^"]+)"$/')]
+    #[When('/^I try to specify the (shipping|billing) vat number as "([^"]+)"$/')]
+    #[When('/^I do not specify the (shipping|billing) vat number$/')]
     public function iSpecifyTheVatNumberAs(string $type, string $vatNumber = ''): void
     {
         $this->content[$type . 'Address']['vatNumber'] = $vatNumber;
     }
 
-    /**
-     * @Then /I should not be able to specify VAT number manually for (billing address|shipping address)$/
-     */
+    #[Then('/I should not be able to specify VAT number manually for (billing address|shipping address)$/')]
     public function iShouldNotBeAbleToSpecifyVATNumberManuallyForAddress(string $addressType): void
     {
         if ($this->content !== []) {
@@ -164,9 +149,7 @@ final class CheckoutAddressingContext implements Context
         ));
     }
 
-    /**
-     * @Then /^I should be notified that the VAT number in (shipping|billing) details is not corresponding with the selected country$/
-     */
+    #[Then('/^I should be notified that the VAT number in (shipping|billing) details is not corresponding with the selected country$/')]
     public function iShouldBeNotifiedThatTheInShippingDetailsIsNotCorrespondingWithTheSelectedCountry(string $type): void
     {
         Assert::true($this->isViolationWithMessageInResponse(
@@ -175,9 +158,7 @@ final class CheckoutAddressingContext implements Context
         ));
     }
 
-    /**
-     * @Then /^I should be notified that the VAT number in (shipping|billing) details is not valid$/
-     */
+    #[Then('/^I should be notified that the VAT number in (shipping|billing) details is not valid$/')]
     public function iShouldBeNotifiedThatTheInShippingDetailsIsNotValid(string $type): void
     {
         Assert::true($this->isViolationWithMessageInResponse(

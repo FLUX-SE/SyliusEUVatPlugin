@@ -29,12 +29,23 @@ jobs:
             fail-fast: false
             matrix:
                 php: &supported_php_versions ['8.2', '8.3', '8.4', '8.5', '8.6']
-                symfony: &supported_symfony_versions ['6.4', '7.4']
+                symfony: &supported_symfony_versions ['6.4', '7.4', &symfony_8 '8.2']
                 # Fully supported branches: https://docs.sylius.com/public/open-source/release-cycle
                 sylius: &supported_sylius_versions [~2.2.10, ~2.3.0]
-                exclude: &unsupported_php_sylius_combinations
+                exclude: &unsupported_combinations
                     -   sylius: ~2.3.0
                         php: '8.2'
+                    -   symfony: *symfony_8
+                        sylius: ~2.2.10
+                    -   symfony: *symfony_8
+                        php: '8.3'
+                include: &behat_versions
+                    -   behat: ^3.17
+                    -   symfony: *symfony_8
+                        behat: ^4.1
+                        # Check https://github.com/Sylius/Sylius/pull/19418 before removing this patch.
+                        # Remove it once the PR is merged and the tested Sylius 2.3 release includes the fix.
+                        patch_sylius_behat: true
 
         steps:
             -
@@ -71,9 +82,10 @@ jobs:
                         ${{ runner.os }}-php-${{ matrix.php }}-symfony-${{ matrix.symfony }}-composer-
             -
                 name: Install PHP dependencies
-                run: composer update --with "sylius/sylius:$SYLIUS_VERSION" --no-interaction --no-scripts
+                run: composer update --with "sylius/sylius:$SYLIUS_VERSION" --with "behat/behat:$BEHAT_VERSION" --no-interaction --no-scripts
                 env:
                     SYLIUS_VERSION: ${{ matrix.sylius }}
+                    BEHAT_VERSION: ${{ matrix.behat }}
                     SYMFONY_REQUIRE: "${{ matrix.symfony }}.*"
                 id: end-of-setup
 
@@ -120,7 +132,8 @@ jobs:
                 symfony: *supported_symfony_versions
                 sylius: *supported_sylius_versions
                 mysql: ['8.0', '8.4']
-                exclude: *unsupported_php_sylius_combinations
+                exclude: *unsupported_combinations
+                include: *behat_versions
         env:
             APP_ENV: test
 
@@ -129,11 +142,13 @@ jobs:
                 uses: actions/checkout@v4
 
             -
-                name: Restrict Sylius version
-                if: matrix.sylius != ''
+                name: Restrict Sylius and Behat versions
                 run: |
-                    composer require "sylius/sylius:${{ matrix.sylius }}" --dev --no-update --no-scripts --no-interaction
-                    composer require "sylius/core-bundle:${{ matrix.sylius }}" --no-update --no-scripts --no-interaction
+                    composer require "sylius/sylius:$SYLIUS_VERSION" "behat/behat:$BEHAT_VERSION" --dev --no-update --no-scripts --no-interaction
+                    composer require "sylius/core-bundle:$SYLIUS_VERSION" --no-update --no-scripts --no-interaction
+                env:
+                    SYLIUS_VERSION: ${{ matrix.sylius }}
+                    BEHAT_VERSION: ${{ matrix.behat }}
 
             -
                 name: Build Sylius Test Application
@@ -151,6 +166,11 @@ jobs:
             -
                 name: Run PHPUnit
                 run: vendor/bin/phpunit --colors=always
+
+            -
+                name: Fix surplus captures in Sylius Behat definitions
+                if: matrix.patch_sylius_behat
+                run: git apply --directory=vendor/sylius/sylius tests/Behat/sylius-2.3-behat-4.patch
 
             -
                 name: Run Behat

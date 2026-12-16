@@ -7,6 +7,7 @@ namespace Tests\FluxSE\SyliusEUVatPlugin\Unit\Checker;
 use FluxSE\SyliusEUVatPlugin\Checker\VatNumberEligibilityChecker;
 use FluxSE\SyliusEUVatPlugin\Entity\EuropeanChannelAwareInterface;
 use FluxSE\SyliusEUVatPlugin\Entity\VATNumberAwareInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Sylius\Component\Channel\Factory\ChannelFactoryInterface;
 use Sylius\Component\Core\Factory\AddressFactoryInterface;
 use Sylius\Component\Core\Model\AddressInterface;
@@ -27,9 +28,7 @@ class VatNumberEligibilityCheckerTest extends WebTestCase
         $this->channelFactory = static::getContainer()->get('sylius.factory.channel');
     }
 
-    /**
-     * @dataProvider getTestsConfig
-     */
+    #[DataProvider('getTestsConfig')]
     public function testCheck(
         string $addressCountryCode,
         string $addressVatNumber,

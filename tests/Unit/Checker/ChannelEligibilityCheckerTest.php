@@ -7,6 +7,7 @@ namespace Tests\FluxSE\SyliusEUVatPlugin\Unit\Checker;
 use FluxSE\SyliusEUVatPlugin\Checker\ChannelEligibilityChecker;
 use FluxSE\SyliusEUVatPlugin\Entity\EuropeanChannelAwareInterface;
 use FluxSE\SyliusEUVatPlugin\Entity\VATNumberAwareInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use Sylius\Component\Addressing\Factory\ZoneFactoryInterface;
 use Sylius\Component\Addressing\Matcher\ZoneMatcherInterface;
@@ -51,10 +52,9 @@ class ChannelEligibilityCheckerTest extends WebTestCase
     }
 
     /**
-     * @dataProvider getTestsConfig
-     *
      * @param string[] $availableCountries
      */
+    #[DataProvider('getTestsConfig')]
     public function testCheck(
         array $availableCountries,
         string $addressCountryCode,
