@@ -232,6 +232,40 @@ Go to your admin panel and edit your `Channel` to set the two fields to indicate
 1. What is your base country to compare to your customer country.
 2. What is the European zone to know if the customer is part of the Europe or not.
 
+## Keep taxes that are not VAT
+
+When the reverse charge applies, `OrderEuropeanVATNumberApplicator` gives the order to
+`OrderTaxAdjustmentsRemoverInterface`, which removes every tax adjustment by default. To keep the taxes that are not
+VAT (a deposit, an eco-participation...), decorate it:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Taxation;
+
+use FluxSE\SyliusEUVatPlugin\Remover\OrderTaxAdjustmentsRemoverInterface;
+use Sylius\Component\Core\Model\AdjustmentInterface;
+use Sylius\Component\Core\Model\OrderInterface;
+use Symfony\Component\DependencyInjection\Attribute\AsDecorator;
+
+#[AsDecorator(OrderTaxAdjustmentsRemoverInterface::class)]
+final class VatOnlyTaxAdjustmentsRemover implements OrderTaxAdjustmentsRemoverInterface
+{
+    public function remove(OrderInterface $order): void
+    {
+        foreach ($order->getAdjustmentsRecursively(AdjustmentInterface::TAX_ADJUSTMENT) as $adjustment) {
+            if ('deposit' === ($adjustment->getDetails()['taxRateCode'] ?? null)) {
+                continue;
+            }
+
+            $adjustment->getAdjustable()?->removeAdjustment($adjustment);
+        }
+    }
+}
+```
+
 ## Fixtures
 
 You can add some fixtures to auto-configure your channel, for example add this into a yaml file :

@@ -7,8 +7,9 @@ namespace FluxSE\SyliusEUVatPlugin\Applicator;
 use FluxSE\SyliusEUVatPlugin\Checker\VatRateEligibilityCheckerInterface;
 use FluxSE\SyliusEUVatPlugin\Extractor\ChannelExtractorInterface;
 use FluxSE\SyliusEUVatPlugin\Extractor\TaxationAddressExtractorInterface;
+use FluxSE\SyliusEUVatPlugin\Remover\OrderTaxAdjustmentsRemover;
+use FluxSE\SyliusEUVatPlugin\Remover\OrderTaxAdjustmentsRemoverInterface;
 use Sylius\Component\Addressing\Model\ZoneInterface;
-use Sylius\Component\Core\Model\AdjustmentInterface;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Taxation\Applicator\OrderTaxesApplicatorInterface;
 
@@ -18,6 +19,7 @@ final class OrderEuropeanVATNumberApplicator implements OrderTaxesApplicatorInte
         private TaxationAddressExtractorInterface $taxationAddressExtractor,
         private ChannelExtractorInterface $channelExtractor,
         private VatRateEligibilityCheckerInterface $intraCommunityVATRateEligibilityChecker,
+        private OrderTaxAdjustmentsRemoverInterface $orderTaxAdjustmentsRemover = new OrderTaxAdjustmentsRemover(),
     ) {
     }
 
@@ -40,6 +42,6 @@ final class OrderEuropeanVATNumberApplicator implements OrderTaxesApplicatorInte
             return;
         }
 
-        $order->removeAdjustmentsRecursively(AdjustmentInterface::TAX_ADJUSTMENT);
+        $this->orderTaxAdjustmentsRemover->remove($order);
     }
 }
