@@ -18,15 +18,29 @@ use Tests\FluxSE\SyliusEUVatPlugin\App\Entity\Channel\Channel;
 
 final class OrderEuropeanVATNumberApplicatorTest extends TestCase
 {
-    public function testItGivesTheOrderToTheRemoverWhenTheReverseChargeApplies(): void
+    private Address $taxationAddress;
+
+    private Channel $channel;
+
+    protected function setUp(): void
+    {
+        $this->taxationAddress = new Address();
+        $this->channel = new Channel();
+    }
+
+    public function testItGivesTheOrderTheZoneAndTheContextToTheRemoverWhenTheReverseChargeApplies(): void
     {
         $order = $this->createMock(OrderInterface::class);
         $order->expects(self::never())->method('removeAdjustmentsRecursively');
+        $zone = $this->createMock(ZoneInterface::class);
 
         $remover = $this->createMock(OrderTaxAdjustmentsRemoverInterface::class);
-        $remover->expects(self::once())->method('remove')->with($order);
+        $remover->expects(self::once())->method('remove')->with($order, $zone, [
+            'taxationAddress' => $this->taxationAddress,
+            'channel' => $this->channel,
+        ]);
 
-        $this->createApplicator(eligible: true, remover: $remover)->apply($order, $this->createMock(ZoneInterface::class));
+        $this->createApplicator(eligible: true, remover: $remover)->apply($order, $zone);
     }
 
     public function testItLeavesTheTaxesWhenTheReverseChargeDoesNotApply(): void
@@ -51,10 +65,10 @@ final class OrderEuropeanVATNumberApplicatorTest extends TestCase
     private function createApplicator(bool $eligible, ?OrderTaxAdjustmentsRemoverInterface $remover = null): OrderEuropeanVATNumberApplicator
     {
         $taxationAddressExtractor = $this->createMock(TaxationAddressExtractorInterface::class);
-        $taxationAddressExtractor->method('extract')->willReturn(new Address());
+        $taxationAddressExtractor->method('extract')->willReturn($this->taxationAddress);
 
         $channelExtractor = $this->createMock(ChannelExtractorInterface::class);
-        $channelExtractor->method('extract')->willReturn(new Channel());
+        $channelExtractor->method('extract')->willReturn($this->channel);
 
         $eligibilityChecker = $this->createMock(VatRateEligibilityCheckerInterface::class);
         $eligibilityChecker->method('check')->willReturn($eligible);

@@ -236,7 +236,8 @@ Go to your admin panel and edit your `Channel` to set the two fields to indicate
 
 When the reverse charge applies, `OrderEuropeanVATNumberApplicator` gives the order to
 `OrderTaxAdjustmentsRemoverInterface`, which removes every tax adjustment by default. To keep the taxes that are not
-VAT (a deposit, an eco-participation...), decorate it:
+VAT (a deposit, an eco-participation...), decorate it. Besides the order, it receives the tax zone Sylius matched for
+the order and a context with the taxation address (`taxationAddress`) and the channel (`channel`):
 
 ```php
 <?php
@@ -246,6 +247,7 @@ declare(strict_types=1);
 namespace App\Taxation;
 
 use FluxSE\SyliusEUVatPlugin\Remover\OrderTaxAdjustmentsRemoverInterface;
+use Sylius\Component\Addressing\Model\ZoneInterface;
 use Sylius\Component\Core\Model\AdjustmentInterface;
 use Sylius\Component\Core\Model\OrderInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsDecorator;
@@ -253,10 +255,13 @@ use Symfony\Component\DependencyInjection\Attribute\AsDecorator;
 #[AsDecorator(OrderTaxAdjustmentsRemoverInterface::class)]
 final class VatOnlyTaxAdjustmentsRemover implements OrderTaxAdjustmentsRemoverInterface
 {
-    public function remove(OrderInterface $order): void
+    public function remove(OrderInterface $order, ZoneInterface $zone, array $context = []): void
     {
+        // Only the zones of the countries that charge a bottle deposit keep it
+        $keepDeposit = in_array($zone->getCode(), ['DE', 'NL'], true);
+
         foreach ($order->getAdjustmentsRecursively(AdjustmentInterface::TAX_ADJUSTMENT) as $adjustment) {
-            if ('deposit' === ($adjustment->getDetails()['taxRateCode'] ?? null)) {
+            if ($keepDeposit && 'deposit' === ($adjustment->getDetails()['taxRateCode'] ?? null)) {
                 continue;
             }
 
