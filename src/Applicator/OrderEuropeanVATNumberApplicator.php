@@ -42,6 +42,9 @@ final class OrderEuropeanVATNumberApplicator implements OrderTaxesApplicatorInte
             return;
         }
 
-        $this->orderTaxAdjustmentsRemover->remove($order);
+        $this->orderTaxAdjustmentsRemover->remove($order, $zone, [
+            'taxationAddress' => $taxationAddress,
+            'channel' => $channel,
+        ]);
     }
 }
